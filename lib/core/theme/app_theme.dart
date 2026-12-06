@@ -4,9 +4,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 abstract class AppTheme {
   static ThemeData light = ThemeData(
-    appBarTheme: AppBarTheme(
-      backgroundColor: Colors.transparent
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: Colors.white,
+      selectedItemColor: AppColors.lightPrimary,
+      unselectedItemColor: Color(0xffB9B9B9),
+      unselectedIconTheme: IconThemeData(
+        color: Color(0xffB9B9B9)
+      ),
+      selectedIconTheme: IconThemeData(
+        color: AppColors.lightPrimary
+      )
     ),
+      appBarTheme: AppBarTheme(backgroundColor: Colors.transparent),
       scaffoldBackgroundColor: AppColors.lightBg,
       primaryColor: AppColors.lightPrimary,
       primaryColorLight: AppColors.lightPrimary,
@@ -79,9 +88,18 @@ abstract class AppTheme {
             color: Color(0xff686868)),
       ));
   static ThemeData dark = ThemeData(
-      appBarTheme: AppBarTheme(
-          backgroundColor: Colors.transparent
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+          backgroundColor: Color(0xff000F30),
+          selectedItemColor: AppColors.darkPrimary,
+          unselectedItemColor: Color(0xffB9B9B9),
+          unselectedIconTheme: IconThemeData(
+              color: Color(0xffB9B9B9)
+          ),
+          selectedIconTheme: IconThemeData(
+              color: AppColors.darkPrimary
+          )
       ),
+      appBarTheme: AppBarTheme(backgroundColor: Colors.transparent),
       scaffoldBackgroundColor: AppColors.darkBg,
       primaryColor: AppColors.darkPrimary,
       primaryColorLight: Colors.white,

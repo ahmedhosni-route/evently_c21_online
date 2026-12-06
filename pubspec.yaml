@@ -43,6 +43,7 @@ dependencies:
   firebase_core:
   firebase_auth:
   flutter_gen:
+  cloud_firestore:
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +75,7 @@ flutter:
      - assets/logo/
      - assets/images/
      - assets/icons/
+     - assets/categories/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
