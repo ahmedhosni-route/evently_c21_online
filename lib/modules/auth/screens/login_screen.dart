@@ -2,17 +2,29 @@ import 'package:evently_c21_online/l10n/app_localizations.dart';
 import 'package:evently_c21_online/modules/auth/provider/auth_provider.dart';
 import 'package:evently_c21_online/modules/auth/screens/register_screen.dart';
 import 'package:evently_c21_online/modules/auth/screens/reset_password.dart';
-import 'package:evently_c21_online/modules/auth/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-class LoginScreen extends StatelessWidget {
-  LoginScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  bool obscure = true;
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +89,7 @@ class LoginScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
                         TextFormField(
                           controller: passwordController,
-                          obscureText: true,
+                          obscureText: obscure,
                           style: theme.textTheme.bodyMedium,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -97,6 +109,16 @@ class LoginScreen extends StatelessWidget {
                                 height: 24.h,
                               ),
                             ),
+                            suffixIcon: IconButton(
+                              onPressed: () =>
+                                  setState(() => obscure = !obscure),
+                              icon: Icon(
+                                obscure
+                                    ? Icons.visibility_off_outlined
+                                    : Icons.visibility_outlined,
+                                color: const Color(0xffB9B9B9),
+                              ),
+                            ),
                           ),
                         ),
                         SizedBox(height: 8.h),
@@ -106,7 +128,7 @@ class LoginScreen extends StatelessWidget {
                             onTap: () {
                               Navigator.push(context, MaterialPageRoute(
                                 builder: (context) {
-                                  return ResetPassword(provider: provider,);
+                                  return ResetPassword(provider: provider);
                                 },
                               ));
                             },
@@ -116,31 +138,31 @@ class LoginScreen extends StatelessWidget {
                                 fontSize: 14.sp,
                                 decoration: TextDecoration.underline,
                                 decorationColor:
-                                    theme.textTheme.titleMedium!.color,
+                                theme.textTheme.titleMedium!.color,
                               ),
                             ),
                           ),
                         ),
-                        SizedBox(height: 48.h),
-                        Center(
+                        SizedBox(height: 32.h),
+                        SizedBox(
+                          width: double.infinity,
                           child: ElevatedButton(
                             onPressed: provider.isLoading
                                 ? null
                                 : () {
-                                    if (formKey.currentState!.validate()) {
-                                      provider.login(
-                                          context: context,
-                                          email: emailController.text,
-                                          password: passwordController.text);
-                                    }
-                                  },
-                            child: Center(
-                                child: provider.isLoading
-                                    ? CircularProgressIndicator()
-                                    : Text(locale.login)),
+                              if (formKey.currentState!.validate()) {
+                                provider.login(
+                                    context: context,
+                                    email: emailController.text,
+                                    password: passwordController.text);
+                              }
+                            },
+                            child: provider.isLoading
+                                ? const CircularProgressIndicator()
+                                : Text(locale.login),
                           ),
                         ),
-                        SizedBox(height: 48.h),
+                        SizedBox(height: 24.h),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -153,9 +175,7 @@ class LoginScreen extends StatelessWidget {
                                 Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) {
-                                      return RegisterScreen();
-                                    },
+                                    builder: (context) => RegisterScreen(),
                                   ),
                                 );
                               },
@@ -166,11 +186,51 @@ class LoginScreen extends StatelessWidget {
                                   fontWeight: FontWeight.w600,
                                   decoration: TextDecoration.underline,
                                   decorationColor:
-                                      theme.textTheme.titleMedium!.color,
+                                  theme.textTheme.titleMedium!.color,
                                 ),
                               ),
                             ),
                           ],
+                        ),
+                        SizedBox(height: 16.h),
+                        Center(
+                          child: Text(
+                            locale.or,
+                            style: theme.textTheme.bodyMedium!
+                                .copyWith(fontSize: 14.sp),
+                          ),
+                        ),
+                        SizedBox(height: 16.h),
+                        InkWell(
+                          borderRadius: BorderRadius.circular(16.r),
+                          onTap: provider.isLoading
+                              ? null
+                              : () => provider.loginWithGoogle(context),
+                          child: Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            decoration: BoxDecoration(
+                              color: theme.inputDecorationTheme.fillColor,
+                              borderRadius: BorderRadius.circular(16.r),
+                              border: Border.all(color: theme.dividerColor),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  "assets/icons/google_icn.png",
+                                  width: 24.w,
+                                  height: 24.h,
+                                ),
+                                SizedBox(width: 12.w),
+                                Text(
+                                  locale.loginWithGoogle,
+                                  style: theme.textTheme.titleLarge!
+                                      .copyWith(fontSize: 16.sp),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                     ),

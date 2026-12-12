@@ -81,4 +81,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get login => 'تسجيل الدخول';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get onboardingTitle1 => 'اكتشف فعاليات تلهمك';
+
+  @override
+  String get onboardingDesc1 =>
+      'انغمس في عالم من الفعاليات المصممة لتناسب اهتماماتك. سواء كنت تحب الموسيقى الحية أو ورش الفن أو التواصل المهني أو اكتشاف تجارب جديدة، لدينا ما يناسب الجميع. توصياتنا المختارة ستساعدك على الاستكشاف والتواصل والاستفادة من كل فرصة حولك.';
+
+  @override
+  String get onboardingTitle2 => 'تخطيط الفعاليات بلا عناء';
+
+  @override
+  String get onboardingDesc2 =>
+      'تخلص من متاعب تنظيم الفعاليات مع أدوات التخطيط المتكاملة. من إرسال الدعوات وإدارة الردود إلى جدولة التذكيرات وتنسيق التفاصيل، نحن نوفر لك كل ما تحتاجه. خطط بسهولة وركز على ما يهم، وهو صناعة تجربة لا تُنسى لك ولضيوفك.';
+
+  @override
+  String get onboardingTitle3 => 'تواصل مع أصدقائك وشارك اللحظات';
+
+  @override
+  String get or => 'أو';
+
+  @override
+  String get loginWithGoogle => 'تسجيل الدخول باستخدام جوجل';
 }

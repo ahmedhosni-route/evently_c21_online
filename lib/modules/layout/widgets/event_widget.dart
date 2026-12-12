@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:evently_c21_online/modules/event/screens/event_details_screen.dart';
 
 class EventWidget extends StatelessWidget {
   EventModel event;
@@ -18,8 +19,18 @@ class EventWidget extends StatelessWidget {
     var theme = Theme.of(context);
     var category =
         categories.firstWhere((element) => element.id == event.categoryId);
-    return Container(
-      padding: EdgeInsets.all(16),
+    return InkWell(
+        borderRadius: BorderRadius.circular(16.r),
+        onTap: () async {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => EventDetailsScreen(event: event)),
+          );
+          update(() {});
+        },
+        child: Container(
+          padding: EdgeInsets.all(16),
       width: 343.w,
       height: 193.h,
       decoration: BoxDecoration(
@@ -70,8 +81,10 @@ class EventWidget extends StatelessWidget {
               ],
             ),
           ),
+
         ],
       ),
+        )
     );
   }
 }

@@ -28,5 +28,15 @@
       "passwordNotMatch": "Password not match",
       "signUp": "Sign Up",
       "alreadyHaveAccount": "Already have an account? ",
-      "login": "Login"
+      "login": "Login",
+      "skip": "Skip",
+      "next": "Next",
+      "getStarted": "Get started",
+      "onboardingTitle1": "Find Events That Inspire You",
+      "onboardingDesc1": "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
+      "onboardingTitle2": "Effortless Event Planning",
+      "onboardingDesc2": "Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we've got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.",
+      "onboardingTitle3": "Connect with Friends & Share Moments",
+      "or": "Or",
+      "loginWithGoogle": "Login with Google"
 }

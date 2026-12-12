@@ -5,6 +5,7 @@ import 'package:evently_c21_online/modules/start/widgets/selected_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:evently_c21_online/modules/onboarding/screens/onboarding_screen.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
@@ -104,10 +105,11 @@ class StartScreen extends StatelessWidget {
               SizedBox(height: 24.h),
               Center(
                 child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) {
-                      return LoginScreen();
-                    },));
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => const OnboardingScreen()),
+                    );
                   },
                   child: Center(
                     child: Text(
